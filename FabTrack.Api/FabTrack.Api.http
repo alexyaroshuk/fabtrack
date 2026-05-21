@@ -1,0 +1,6 @@
+@FabTrack.Api_HostAddress = http://localhost:5103
+
+GET {{FabTrack.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

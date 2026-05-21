@@ -1,0 +1,23 @@
+# --- .NET ---
+[Bb]in/
+[Oo]bj/
+*.user
+
+# --- SQLite database (regenerated + seeded on startup) ---
+*.db
+*.db-shm
+*.db-wal
+
+# --- Angular / Node ---
+node_modules/
+.angular/
+dist/
+*.log
+
+# --- Editor / OS ---
+.claude/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
