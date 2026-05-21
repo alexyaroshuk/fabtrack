@@ -1,0 +1,43 @@
+<section class="wafers">
+  <a routerLink="/" class="back">← Dashboard</a>
+  <h1>Wafers</h1>
+
+  <form class="create" (ngSubmit)="add()">
+    <input name="serial" placeholder="Serial (e.g. WF-2001)"
+           [(ngModel)]="form.serialNumber" required />
+    <input name="lot" placeholder="Lot (e.g. LOT-2026-099)"
+           [(ngModel)]="form.lotNumber" />
+    <select name="status" [(ngModel)]="form.status">
+      @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+    </select>
+    <button type="submit">Add wafer</button>
+  </form>
+
+  @if (loading()) {
+    <p>Loading…</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Serial</th><th>Lot</th><th>Produced</th>
+          <th>Status</th><th>Defects</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (w of wafers(); track w.id) {
+          <tr>
+            <td>{{ w.id }}</td>
+            <td>{{ w.serialNumber }}</td>
+            <td>{{ w.lotNumber }}</td>
+            <td>{{ w.productionDate | date:'mediumDate' }}</td>
+            <td><span class="badge {{ w.status }}">{{ w.status }}</span></td>
+            <td>{{ w.defects.length }}</td>
+            <td><button class="del" (click)="remove(w)">Delete</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7">No wafers yet. Add one above.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

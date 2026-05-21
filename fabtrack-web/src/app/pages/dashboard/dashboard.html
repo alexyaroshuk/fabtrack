@@ -1,0 +1,32 @@
+<section class="dash">
+  <h1>FabTrack Dashboard</h1>
+  <p class="sub">Photolithography wafer &amp; defect overview</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="num">{{ totalWafers() }}</div>
+      <div class="label">Wafers</div>
+    </div>
+    <div class="card">
+      <div class="num">{{ totalDefects() }}</div>
+      <div class="label">Defects</div>
+    </div>
+    @for (s of bySeverity(); track s.severity) {
+      <div class="card sev sev-{{ s.severity }}">
+        <div class="num">{{ s.count }}</div>
+        <div class="label">Severity {{ s.severity }}</div>
+      </div>
+    }
+  </div>
+
+  <h2>Wafers by status</h2>
+  <ul class="status-list">
+    @for (kv of byStatus() | keyvalue; track kv.key) {
+      <li><span class="k">{{ kv.key }}</span><span class="v">{{ kv.value }}</span></li>
+    } @empty {
+      <li>No data.</li>
+    }
+  </ul>
+
+  <a routerLink="/wafers" class="btn">Manage wafers →</a>
+</section>

@@ -1,0 +1,22 @@
+.wafers { max-width: 950px; }
+.back { color: #1f3a8a; text-decoration: none; font-size: .9rem; }
+.create { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+.create input, .create select {
+  padding: 8px 10px; border: 1px solid #cdd3e0; border-radius: 6px;
+}
+.create button {
+  background: #1f3a8a; color: #fff; border: 0; padding: 8px 16px;
+  border-radius: 6px; cursor: pointer;
+}
+.create button:hover { background: #16285f; }
+table { width: 100%; border-collapse: collapse; background: #fff;
+  border: 1px solid #e2e6ef; border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef; }
+th { background: #f5f7fc; font-size: .85rem; color: #445; }
+.badge { padding: 2px 8px; border-radius: 12px; font-size: .78rem; }
+.badge.InProgress { background: #fff3cd; color: #856404; }
+.badge.Passed { background: #d4edda; color: #155724; }
+.badge.Scrapped { background: #f8d7da; color: #721c24; }
+.del { background: #fff; border: 1px solid #e0a0a0; color: #c0392b;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.del:hover { background: #fdecec; }
