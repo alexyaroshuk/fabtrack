@@ -1,0 +1,16 @@
+.back { margin-bottom: 8px; }
+.meta { color: #667; margin-top: 0; }
+.grid { display: grid; grid-template-columns: minmax(320px, 1fr) 1fr; gap: 20px; margin: 16px 0 8px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+.card { height: 100%; }
+.legend { display: flex; gap: 16px; margin-top: 10px; font-size: .8rem; color: #556; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.logform { display: flex; flex-wrap: wrap; gap: 12px; }
+.logform mat-form-field { flex: 1 1 120px; }
+.logform .wide { flex: 1 1 100%; }
+.logform button { align-self: center; }
+table.full { width: 100%; margin-top: 8px; }
+.badge { padding: 2px 8px; border-radius: 12px; font-size: .78rem; }
+.badge.InProgress { background: #fff3cd; color: #856404; }
+.badge.Passed { background: #d4edda; color: #155724; }
+.badge.Scrapped { background: #f8d7da; color: #721c24; }

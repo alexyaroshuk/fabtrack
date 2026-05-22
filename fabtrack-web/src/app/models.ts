@@ -19,3 +19,15 @@ export interface Wafer {
   status: string;       // InProgress | Passed | Scrapped
   defects: Defect[];
 }
+
+export const DEFECT_TYPES = ['Particle', 'Scratch', 'Pattern', 'Contamination', 'Edge', 'Other'];
+export const WAFER_STATUSES = ['InProgress', 'Passed', 'Scrapped'];
+
+// Shape of GET /api/stats/summary
+export interface StatsSummary {
+  totalWafers: number;
+  totalDefects: number;
+  defectsByType: Record<string, number>;
+  defectsBySeverity: Record<string, number>;
+  wafersByStatus: Record<string, number>;
+}
