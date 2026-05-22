@@ -14,14 +14,15 @@ Built as a focused, end-to-end demo of an **ASP.NET Core Web API + Angular** sta
 |----------|------|
 | Backend  | ASP.NET Core Web API (.NET 10), C# |
 | Data     | Entity Framework Core + SQLite (code-first migrations) |
-| Frontend | Angular (standalone components, TypeScript) |
+| Frontend | Angular (standalone components, TypeScript), Angular Material, ng2-charts/Chart.js |
 | API docs | Swagger / OpenAPI |
 
 ## Features
 
-- **Wafers** — full CRUD (create / read / update / delete) over REST.
-- **Defects** — CRUD plus filtering by `type` and `minSeverity`, linked to a wafer (one-to-many, cascade delete).
-- **Dashboard** — live counts: total wafers, total defects, defects by severity (1–5), wafers by status.
+- **Wafers** — full CRUD over REST; Material table that links through to a detail page.
+- **Wafer detail** — visual **defect map**: each defect plotted on the wafer surface by X/Y location, colored by severity, plus a table and an inline "log defect" form.
+- **Defects** — dedicated page with filtering by `type` and `min severity`; CRUD API linked to a wafer (one-to-many, cascade delete).
+- **Dashboard** — stat cards + **charts** (defects by type, defects by severity) fed by a server-side aggregation endpoint `GET /api/stats/summary`.
 - **Seed data** — ~10 wafers and ~30 defects generated on first run so the app is never empty.
 - **CORS** configured for the Angular dev server.
 
@@ -30,7 +31,7 @@ Built as a focused, end-to-end demo of an **ASP.NET Core Web API + Angular** sta
 ```
 fabtrack/
   FabTrack.Api/     ASP.NET Core Web API  (models, EF Core DbContext, controllers)
-  fabtrack-web/     Angular frontend       (services, dashboard + wafers pages)
+  fabtrack-web/     Angular frontend       (services, dashboard / wafers / wafer-detail / defects pages)
 ```
 
 ## Run it
@@ -73,16 +74,17 @@ lists, adds, and deletes wafers against the live API.
 | POST   | `/api/wafers`            | create wafer |
 | PUT    | `/api/wafers/{id}`       | update wafer |
 | DELETE | `/api/wafers/{id}`       | delete wafer (cascades defects) |
-| GET    | `/api/defects?type=&minSeverity=` | list/filter defects |
+| GET    | `/api/defects?type=&minSeverity=&waferId=` | list/filter defects |
 | GET/POST/PUT/DELETE | `/api/defects/{id}` | defect CRUD |
+| GET    | `/api/stats/summary`     | aggregated counts for the dashboard |
 
 ## Screenshots
 
-_TODO: add dashboard + wafers page screenshots._
+_TODO: add dashboard, wafer-detail (defect map), and defects page screenshots._
 
 ## Planned next (stretch)
 
 - JWT auth (register/login, `[Authorize]` on controllers) — `User` model already in place.
-- Charts on the dashboard.
 - NoSQL store for a second data source.
 - Docker Compose for one-command run.
+- Deploy to Azure free tier.
