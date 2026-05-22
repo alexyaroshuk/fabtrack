@@ -80,7 +80,21 @@ lists, adds, and deletes wafers against the live API.
 
 ## Screenshots
 
-_TODO: add dashboard, wafer-detail (defect map), and defects page screenshots._
+**Dashboard** — stat cards + defects-by-type / defects-by-severity charts:
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Wafers** — Material table, rows link through to detail:
+
+![Wafers](docs/screenshots/wafers.png)
+
+**Wafer detail** — defects plotted on the wafer surface by location + severity:
+
+![Wafer detail](docs/screenshots/wafer-detail.png)
+
+**Defects** — filter by type / severity:
+
+![Defects](docs/screenshots/defects.png)
 
 ## Planned next (stretch)
 
