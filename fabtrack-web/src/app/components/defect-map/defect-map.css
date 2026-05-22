@@ -1,0 +1,6 @@
+.map { width: 300px; max-width: 100%; height: auto; }
+.wafer { fill: #eef2fb; stroke: #b9c4e0; stroke-width: 2; }
+.notch { fill: #b9c4e0; }
+.dot { stroke: #fff; stroke-width: 1; cursor: pointer; transition: r .1s; }
+.dot:hover { r: 7; }
+.empty { fill: #99a; font-size: 14px; }

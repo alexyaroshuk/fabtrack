@@ -1,0 +1,19 @@
+<svg [attr.viewBox]="'0 0 ' + size + ' ' + size" class="map" preserveAspectRatio="xMidYMid meet">
+  <!-- wafer disc -->
+  <circle [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="size/2 - 2"
+          class="wafer" />
+  <!-- notch marker at bottom -->
+  <rect [attr.x]="size/2 - 6" [attr.y]="size - 6" width="12" height="6" class="notch" />
+  <!-- defects -->
+  @for (d of defects(); track d.id) {
+    <circle [attr.cx]="d.locationX" [attr.cy]="d.locationY" r="5"
+            [attr.fill]="color(d.severity)" class="dot">
+      <title>{{ d.type }} — severity {{ d.severity }} @ ({{ d.locationX }}, {{ d.locationY }})</title>
+    </circle>
+  }
+  @if (defects().length === 0) {
+    <text [attr.x]="size/2" [attr.y]="size/2" text-anchor="middle" class="empty">
+      No defects logged
+    </text>
+  }
+</svg>
