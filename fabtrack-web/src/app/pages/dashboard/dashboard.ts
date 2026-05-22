@@ -1,43 +1,65 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
-import { KeyValuePipe } from '@angular/common';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { WaferService } from '../../services/wafer.service';
-import { DefectService } from '../../services/defect.service';
-import { Wafer, Defect } from '../../models';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { BaseChartDirective } from 'ng2-charts';
+import { ChartConfiguration, ChartType } from 'chart.js';
+import { StatsService } from '../../services/stats.service';
+import { StatsSummary } from '../../models';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, KeyValuePipe],
+  imports: [RouterLink, MatCardModule, MatButtonModule, MatIconModule, BaseChartDirective],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {
-  wafers = signal<Wafer[]>([]);
-  defects = signal<Defect[]>([]);
+  private stats = inject(StatsService);
 
-  totalWafers = computed(() => this.wafers().length);
-  totalDefects = computed(() => this.defects().length);
+  summary = signal<StatsSummary | null>(null);
 
-  // Count of wafers in each status.
-  byStatus = computed(() => {
-    const map: Record<string, number> = {};
-    for (const w of this.wafers()) map[w.status] = (map[w.status] ?? 0) + 1;
-    return map;
-  });
+  // defects-by-type bar chart
+  typeChartType: ChartType = 'bar';
+  typeChartData = signal<ChartConfiguration<'bar'>['data']>({ labels: [], datasets: [] });
 
-  // Count of defects at each severity 1-5.
-  bySeverity = computed(() => {
-    const rows = [1, 2, 3, 4, 5].map(s => ({
-      severity: s,
-      count: this.defects().filter(d => d.severity === s).length
-    }));
-    return rows;
-  });
+  // defects-by-severity doughnut chart
+  sevChartType: ChartType = 'doughnut';
+  sevChartData = signal<ChartConfiguration<'doughnut'>['data']>({ labels: [], datasets: [] });
 
-  constructor(private waferSvc: WaferService, private defectSvc: DefectService) {}
+  chartOptions: ChartConfiguration['options'] = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: true, position: 'bottom' } }
+  };
 
   ngOnInit() {
-    this.waferSvc.getAll().subscribe(w => this.wafers.set(w));
-    this.defectSvc.getAll().subscribe(d => this.defects.set(d));
+    this.stats.summary().subscribe(s => {
+      this.summary.set(s);
+
+      const types = Object.keys(s.defectsByType);
+      this.typeChartData.set({
+        labels: types,
+        datasets: [{
+          data: types.map(t => s.defectsByType[t]),
+          label: 'Defects',
+          backgroundColor: '#3f6fd1'
+        }]
+      });
+
+      const sevs = ['1', '2', '3', '4', '5'];
+      this.sevChartData.set({
+        labels: sevs.map(s => 'Severity ' + s),
+        datasets: [{
+          data: sevs.map(k => s.defectsBySeverity[k] ?? 0),
+          backgroundColor: ['#27ae60', '#7bc043', '#e0a800', '#e8743b', '#c0392b']
+        }]
+      });
+    });
+  }
+
+  statusEntries() {
+    const s = this.summary();
+    return s ? Object.entries(s.wafersByStatus) : [];
   }
 }

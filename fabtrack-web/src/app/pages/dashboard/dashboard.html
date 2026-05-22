@@ -2,31 +2,49 @@
   <h1>FabTrack Dashboard</h1>
   <p class="sub">Photolithography wafer &amp; defect overview</p>
 
-  <div class="cards">
-    <div class="card">
-      <div class="num">{{ totalWafers() }}</div>
-      <div class="label">Wafers</div>
+  @if (summary(); as s) {
+    <div class="cards">
+      <mat-card class="stat">
+        <div class="num">{{ s.totalWafers }}</div>
+        <div class="label">Wafers</div>
+      </mat-card>
+      <mat-card class="stat">
+        <div class="num">{{ s.totalDefects }}</div>
+        <div class="label">Defects</div>
+      </mat-card>
+      @for (kv of statusEntries(); track kv[0]) {
+        <mat-card class="stat">
+          <div class="num">{{ kv[1] }}</div>
+          <div class="label">{{ kv[0] }}</div>
+        </mat-card>
+      }
     </div>
-    <div class="card">
-      <div class="num">{{ totalDefects() }}</div>
-      <div class="label">Defects</div>
+
+    <div class="charts">
+      <mat-card class="chart">
+        <mat-card-header><mat-card-title>Defects by type</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="canvas-wrap">
+            <canvas baseChart [type]="typeChartType" [data]="typeChartData()" [options]="chartOptions"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart">
+        <mat-card-header><mat-card-title>Defects by severity</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <div class="canvas-wrap">
+            <canvas baseChart [type]="sevChartType" [data]="sevChartData()" [options]="chartOptions"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
     </div>
-    @for (s of bySeverity(); track s.severity) {
-      <div class="card sev sev-{{ s.severity }}">
-        <div class="num">{{ s.count }}</div>
-        <div class="label">Severity {{ s.severity }}</div>
-      </div>
-    }
-  </div>
 
-  <h2>Wafers by status</h2>
-  <ul class="status-list">
-    @for (kv of byStatus() | keyvalue; track kv.key) {
-      <li><span class="k">{{ kv.key }}</span><span class="v">{{ kv.value }}</span></li>
-    } @empty {
-      <li>No data.</li>
-    }
-  </ul>
-
-  <a routerLink="/wafers" class="btn">Manage wafers →</a>
+    <div class="actions">
+      <a routerLink="/wafers" mat-flat-button color="primary">Manage wafers</a>
+      <a routerLink="/defects" mat-stroked-button>Browse defects</a>
+    </div>
+  } @else {
+    <p>Loading…</p>
+  }
 </section>
