@@ -13,7 +13,7 @@ public static class DbInitializer
 
         var rng = new Random(42);   // fixed seed -> reproducible demo data
         string[] statuses = { "InProgress", "Passed", "Scrapped" };
-        string[] defectTypes = { "Particle", "Scratch", "Pattern", "Edge", "Other" };
+        string[] defectTypes = { "Particle", "Scratch", "Pattern", "Contamination", "Edge", "Other" };
 
         var wafers = new List<Wafer>();
         for (int i = 1; i <= 10; i++)

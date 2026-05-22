@@ -12,15 +12,17 @@ public class DefectsController : ControllerBase
     private readonly AppDbContext _db;
     public DefectsController(AppDbContext db) => _db = db;
 
-    // GET /api/defects?type=Scratch&minSeverity=3
+    // GET /api/defects?type=Scratch&minSeverity=3&waferId=1
     [HttpGet]
-    public async Task<IActionResult> GetAll(string? type, int? minSeverity)
+    public async Task<IActionResult> GetAll(string? type, int? minSeverity, int? waferId)
     {
         var query = _db.Defects.AsQueryable();
         if (!string.IsNullOrWhiteSpace(type))
             query = query.Where(d => d.Type == type);
         if (minSeverity is int min)
             query = query.Where(d => d.Severity >= min);
+        if (waferId is int wid)
+            query = query.Where(d => d.WaferId == wid);
         return Ok(await query.ToListAsync());
     }
 
